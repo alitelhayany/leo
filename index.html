@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f8f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ליאו">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>ליאו: שבועיים של אימון</title>
+<meta name="claude:search" content="תוכנית אימון לשבועיים לכלב צעיר בגיל ההתבגרות שהורס ואוכל חפצים כשהוא לבד בבית, בשיטת חיזוק חיובי. לוח מעקב יומי עם תיבות סימון, וכרטיסים מתקפלים: מניעה, כלוב, השארה לבד, לעזוב, לשחרר, רוגע והקשבה לכל המשפחה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191b);--ink:light-dark(#1d2426,#eef3f3);--soft:light-dark(#5b6669,#a9b5b7);--line:light-dark(#e6ecec,#263336);--tq:light-dark(#0f8f8f,#4fc9c9);--tqbg:light-dark(#e7f6f6,#15302f);--co:light-dark(#d9566b,#f2909f);--cobg:light-dark(#fdeef0,#3a2025)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{direction:rtl;scroll-padding-top:72px}
+body,main{direction:rtl;text-align:right}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600;margin:6px 0 10px}
+h2{font-size:20px;font-weight:600;margin:0}
+h3{font-size:16.5px;font-weight:600;margin:18px 0 4px}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-inline-start:22px}
+li{margin:4px 0}
+a{color:var(--tq)}
+.lead{font-size:18px;max-width:62ch}
+.src{color:var(--soft);font-size:14px}
+.hero{background:var(--tqbg);border-radius:18px;padding:22px 20px;margin:20px 0 26px}
+.hero h2{margin-bottom:4px}
+.track{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+th.t,td.t{text-align:right;min-width:190px}
+thead th{font-weight:500;color:var(--soft);font-size:13px}
+th.wk{color:var(--tq)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--tq);cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:8px 0 12px}
+button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--tq);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
+details{border:1px solid var(--line);border-radius:16px;padding:0 18px;background:var(--bg)}
+details[open]{grid-column:1/-1;padding-bottom:16px}
+summary{list-style:none;cursor:pointer;padding:16px 0;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary .h{flex:1}
+summary .one{color:var(--soft);font-size:14.5px;margin-top:3px}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-top:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:12px}
+.first{background:var(--cobg);border-color:transparent}
+.mine{background:var(--cobg);border-radius:10px;padding:8px 12px;font-size:15px;margin:10px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:36px;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--tqbg);color:var(--tq);font-weight:600;font-size:14px;display:grid;place-items:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-top:8px}
+.words div{background:var(--tqbg);border-radius:10px;padding:8px 12px}
+.words b{display:block;font-size:17px}
+.note{color:var(--soft);font-size:13.5px;margin-top:8px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:20px;margin:20px 0 26px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.days button{min-width:52px;padding:6px 10px;line-height:1.2}
+.days button small{display:block;font-size:11.5px;color:var(--soft)}
+.days button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#fff}
+.days button[aria-pressed=true] small{color:#fff}
+.days button.done{border-color:var(--tq)}
+.dhead{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.dhead h3{font-size:22px;margin:0}
+.kstep{background:var(--tqbg);border-radius:14px;padding:12px 16px;margin:12px 0}
+.kstep b{color:var(--tq)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
+.slot{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.slot label{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}
+.slot .tm{color:var(--soft);font-weight:400;font-size:14px}
+.slot p{font-size:15px}
+.slot .part{display:block;font-size:12.5px;color:var(--tq);font-weight:600;margin-top:8px}
+.slot.ok{background:var(--tqbg);border-color:transparent}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.go div{border-radius:12px;padding:10px 14px;font-size:15px}
+.go .y{background:var(--tqbg)}.go .n{background:var(--cobg)}
+.every{margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.dir='rtl';document.documentElement.lang='he'</script>
+<main dir="rtl" lang="he">
+<section id="pn-page">
+
+<p class="src">ליאו, לברדודל בן שנה · התוכנית נבנתה על 38 סרטונים של Kikopup (אמילי לרהם)</p>
+<h1>ליאו: שבועיים של אימון</h1>
+<p class="lead">שלושה דברים מתחילים מהיום: הבית מפסיק לפתות אותו, משלמים לו על רוגע, וכל אחד בבית עושה איתו כמה אימונים של דקה ביום. אחרי שבועיים בודקים מה השתנה.</p>
+
+<section class="plan" id="merach" data-note="merach">
+<h2>מערך יום אחרי יום: כלוב ואימון</h2>
+<p class="src">שלושה אימונים ביום, עד חמש דקות כל אחד: בערך שלוש דקות כלוב ושתיים למיומנות אחת נוספת. זמן לעיסה בכלוב (קונג) לא נחשב אימון, ואפשר שיהיה ארוך יותר. השלבים של Kikopup, החלוקה לימים ולשעות שלי.</p>
+<div class="days" id="days" role="group" aria-label="בחירת יום"></div>
+<div id="day" aria-live="polite"></div>
+<details class="every">
+<summary><span class="h"><h2>כל יום, מחוץ לאימונים</h2><div class="one">מה שעושים לאורך היום, בלי שעון.</div></span></summary>
+<ul>
+<li><b>לפני האימון של הבוקר:</b> טיול עם הרבה רחרוח. כלב שהתרוקן ורחרח לומד רגוע יותר.</li>
+<li><b>הפתעות בכלוב:</b> פעמיים או שלוש ביום, כשהוא לא רואה, שמים חטיף או צעצוע לעיסה בכלוב. שימצא אותו לבד.</li>
+<li><b>תופסים אותו רגוע</b> שלוש פעמים: נשכב לבד ולא מסתכל עליכם? חטיף בשקט בין הכפות.</li>
+<li><b>לעיסה מותרת</b> כל יום: קונג, עצם לעיסה, צעצוע עמיד. הצורך ללעוס לא נעלם, מכוונים אותו.</li>
+<li><b>חטיפים:</b> חתיכות קטנות של משהו שהוא אוהב (עוף, גבינה), מתוך מנת האוכל היומית שלו.</li>
+<li><b>הכלוב אף פעם לא עונש</b>, ובשבועיים האלה לא סוגרים אותו לשעות. להיעדרות ארוכה: המכלאה, עם הכלוב פתוח בפנים.</li>
+<li><b>מתקדמים לפי ליאו, לא לפי הלוח.</b> יום שלא הצליח חוזר על עצמו מחר. לחזור יום אחורה זה חלק מהתוכנית.</li>
+</ul>
+</details>
+</section>
+
+<div class="hero" data-note="maakav">
+<h2>הלוח היומי</h2>
+<p class="src">מסמנים כל ערב. הסימונים נשמרים במכשיר שבו סימנתם.</p>
+<div class="track"><table id="trk"></table></div>
+<div class="bar"><span class="src" id="cnt"></span><button type="button" id="clr">לנקות את הלוח</button></div>
+</div>
+
+<div class="bar"><h2>איך עושים כל דבר</h2><span><button type="button" id="openAll">לפתוח הכול</button> <button type="button" id="closeAll">לסגור הכול</button></span></div>
+
+<div class="grid" id="cards">
+
+<details class="first" id="c-video" data-note="video">
+<summary><span class="h"><h2>לפני הכול: מה הוא עושה כשאתם לא בבית?</h2><div class="one">מצלמה אחת ביציאה הבאה תגיד לנו אם זה שעמום או מצוקה.</div></span></summary>
+<p>השאירו טלפון שמצלם את החדר כשאתם יוצאים לחצי שעה. Kikopup ממליצה על מצלמה בפעמים הראשונות שמשאירים כלב לבד, כדי לחזור צעד אחורה אם הוא מתחיל לדאוג.</p>
+<h3>מה לחפש</h3>
+<ul>
+<li><b>מסתובב, מרחרח, נרדם, ורק אחר כך מוצא משהו ללעוס</b>: כנראה שעמום וגיל ההתבגרות. התוכנית הזו בדיוק בשבילו.</li>
+<li><b>מייבב, נובח, מגרד בדלת או הורס כבר בדקות הראשונות</b>: ייתכן שזו מצוקה מהלבד. אז מתחילים בהיעדרויות קצרות מאוד, Kikopup ממליצה להשאיר את דלת המכלאה פתוחה, וכדאי לפנות לאשת מקצוע שעובדת בלי כפייה.</li>
+</ul>
+<p class="mine">החלוקה לשני הסימנים היא תוספת שלי, לא ציטוט מהסרטונים.</p>
+</details>
+
+<details id="c-mnia" data-note="mnia">
+<summary><span class="h"><h2>מניעה: הבית מפסיק לפתות</h2><div class="one">כל פעם שהוא לועס נעל, הוא מתאמן ללעוס נעליים.</div></span></summary>
+<p>Kikopup אומרת שלעיסה מתגמלת את עצמה, ולכן אם לא מונעים אותה היא רק מתחזקת. בזמן שמלמדים אותו מה כן, דואגים שלא תהיה לו הזדמנות לתרגל את מה שלא.</p>
+<h3>מהיום</h3>
+<ul>
+<li>כביסה בסל סגור, נעליים בארון, ספרים ושקיות למעלה או מאחורי דלת.</li>
+<li>כשאתם יוצאים, או כשאין מי שמשגיח עליו, הוא במכלאה עם גג בסלון (הוא קופץ גבוה), עם הכלוב הפתוח בפנים כפינת שינה: מיטה, מים, צעצועי לעיסה וקונג עם אוכל. המכלאה מחוברת לקיר או נעולה בתפס, כדי שלא יזיז אותה.</li>
+<li>החדרים למעלה נעולים, כי הוא יודע לפתוח ידית: מנעול ידית לילדים או מפתח. כל דלת שהוא מצליח לפתוח מלמדת אותו לנסות שוב.</li>
+<li>כשאתם בבית, הסלון הוא מקום האימון: מה שנמצא על הרצפה הוא הזדמנות לתרגל "לעזוב".</li>
+<li>לפני כל יציאה: הליכה ומשחק אימון קצר, כדי שיצא רגוע ועייף.</li>
+<li>טקס יציאה קבוע: "למיטה", חטיף, "נתראה", יוצאים. אותן מילים בכל פעם.</li>
+<li>כשחוזרים והוא מתלהב: קודם יציאה לצרכים או חטיף, וחיבוק רק אחרי עשר דקות.</li>
+</ul>
+<h3>מתי מרחיבים לו את הבית</h3>
+<p>לפי Kikopup: מכלאה, אחר כך חדר (אצלכם: הסלון), אחר כך כל הבית. עוברים שלב רק כשהוא הפסיק ללעוס דברים לא שלו גם כשאתם בבית ומשגיחים. בכל הרחבה חוזרים להיעדרויות קצרות.</p>
+</details>
+
+<details id="c-kluv" data-note="kluv">
+<summary><span class="h"><h2>הכלוב: חדר שינה, לא מעלית תקועה</h2><div class="one">כלוב טוב הוא מקום שהוא בוחר להיכנס אליו, לא עונש.</div></span></summary>
+<p>Kikopup משווה כלוב בלי אימון למעלית שנתקעה: לחץ ותסכול. כלוב שאומן הוא חדר שינה: נכנסים לנוח, ויוצאים כשנפתחת הדלת.</p>
+<ol class="steps">
+<li>שימו בכלוב את המיטה שהוא כבר אוהב.</li>
+<li>זרקו חטיף פנימה. כשהוא נכנס, עוד חטיפים בזמן שהוא בפנים. אם הוא רוצה לצאת, תנו לו. לא חוסמים את היציאה.</li>
+<li>אחרי 15 עד 30 שניות, מילת שחרור: "חופשי", וחטיף על היציאה.</li>
+<li>תעשו כאילו אתם זורקים חטיף. כשהוא נכנס, חטיפים בפנים. אחר כך התנועה הופכת להצבעה, ואחר כך למילה "לכלוב".</li>
+<li>סגרו ופתחו את הדלת תוך כדי חיזוק, כדי שילמד שדלת נפתחת היא לא סימן לצאת. רק "חופשי" הוא הסימן.</li>
+</ol>
+<h3>שלושה דברים חשובים</h3>
+<ul>
+<li>אף פעם לא כעונש.</li>
+<li>לפי Kikopup, כלוב קטן אינו פתרון להיעדרות של שעות ארוכות. כלב פעיל, וליאו כנראה כזה, מתוסכל יותר בכלוב לאורך זמן. לשעות ארוכות עדיף חדר או מכלאה גדולה, עם הכלוב פתוח בפנים כפינת שינה.</li>
+<li>מהניסיון שלה (היא מדגישה שזה לא מחקר): כלבים צעירים שהיו יותר מדי זמן בכלוב התחילו לפעמים לבלוע חפצים כשהשתחררו. זה רלוונטי לליאו, ולכן הכלוב משמש לשינה ולהיעדרויות קצרות.</li>
+</ul>
+</details>
+
+<details id="c-levad" data-note="levad">
+<summary><span class="h"><h2>ללמד אותו להישאר לבד רגוע</h2><div class="one">מלמדים אותו מה כן לעשות כשאתם יוצאים: לשכב במיטה ולנוח.</div></span></summary>
+<ol class="steps">
+<li><b>רוגע ליד אוכל.</b> שימו צנצנות חטיפים בבית. כשהוא נשכב רגוע ולא חושב עליהן, אמרו "יפה" בשקט והניחו חטיף בין הכפות.</li>
+<li><b>"למיטה" ו"לכלוב"</b> כמו בכרטיס הכלוב.</li>
+<li><b>משך.</b> שבו ליד המכלאה עם ספר או טלפון. כשהוא נראה רדום, חטיף איטי. ככל שהיד זזה לאט יותר, הוא רגוע יותר.</li>
+<li><b>תנועה.</b> קומו, שבו על כורסה, דברו עם מישהו, ותחזרו לתת חטיף. משחררים אותו רק כשעומדים לידו, בצורה משעממת.</li>
+<li><b>היעלמות.</b> צאו מאחורי קיר וחזרו. Kikopup אומרת שלהיעלם בתוך הבית קשה לרוב יותר מיציאה מהבית.</li>
+<li><b>זמן לבד אמיתי</b>, בהתחלה קצר מאוד.</li>
+</ol>
+<h3>כשמשהו משתבש</h3>
+<ul>
+<li>קם, מייבב או מגרד? לא מחכים שיירגע לבד. קוטעים בעדינות, מורידים דרישות (שני צעדים במקום עשרים), ומחזקים שוב.</li>
+<li>אם הוא קם יותר משלוש פעמים בכמה דקות, זה קשה לו מדי.</li>
+<li>לא מעלים קושי בקו ישר. אחרי היעדרות ארוכה, הבאה קצרה מאוד.</li>
+</ul>
+</details>
+
+<details id="c-laazov" data-note="laazov">
+<summary><span class="h"><h2>"לעזוב": מה שעל הרצפה לא שלו</h2><div class="one">המטרה: שמה שנופל או מונח על הרצפה יהיה הסימן להתרחק, גם בלי מילה.</div></span></summary>
+<ol class="steps">
+<li><b>יד סגורה.</b> חטיף ביד סגורה מולו. הוא ילקק וידחוף. ברגע שהוא נסוג: "יפה" וחטיף מהיד השנייה. אחר כך משלמים על כך שהוא נשאר מאחור, לא רק על הנסיגה.</li>
+<li><b>על הרצפה מתחת ליד.</b> אוכל על הרצפה מכוסה ביד או בקערה. מחזקים כשהוא נסוג. אם הוא מתנפל, פשוט מכסים, בלי לכעוס.</li>
+<li><b>מכוסה ונחשף, ואחר כך גלוי.</b></li>
+<li><b>המילה "לעזוב"</b> נכנסת רק כשאתם בטוחים שהוא לא יתנפל. אומרים אותה בטון רגיל, לא "לעזוב!" ולא "אה-אה".</li>
+<li><b>משלמים בחטיף שווה יותר</b> ממה שעל הרצפה, ומאכילים אותו רחוק ממנו.</li>
+</ol>
+<h3>"לעזוב" בטיחותי במטבח</h3>
+<p>מפילים חטיף זול מגובה נמוך, ומשלמים בחטיף טוב יותר. מעלים לאט את הגובה ומחליפים סוגים. בלי מילה: מה שנופל הוא הסימן. לא מתרגלים עם משהו שאסור לו לאכול.</p>
+<h3>לעבור ליד בלי לגעת</h3>
+<p>שימו אוכל בתוך קופסה סגורה על הרצפה, ותתרגלו לעבור לידה איתו. אחר כך צלחת, ובסוף אוכל חשוף.</p>
+<h3>בטיול</h3>
+<p>לא מאמנים על זבל אמיתי בטיול: אם "מרים, משחרר ומקבל חטיף" קורה בטיול, הוא לומד לחפש זבל. מאמנים בבית. אם הוא הרים משהו בחוץ: "לשחרר", בלי חטיף מיד, וחצי דקה אחר כך מבקשים ממנו משהו שהוא יודע ומשלמים על זה.</p>
+</details>
+
+<details id="c-leshachrer" data-note="leshachrer">
+<summary><span class="h"><h2>"לשחרר": כשמשהו כבר בפה</h2><div class="one">החלפה, לא מרדף.</div></span></summary>
+<ol class="steps">
+<li>שחקו איתו משיכה בצעצוע.</li>
+<li>שימו חטיף מול האף. כשהוא משחרר, הוא מקבל אותו, ו"קח" מחזיר את המשחק.</li>
+<li>כשזה עובד כל פעם, אמרו "לשחרר" רגע לפני החטיף.</li>
+<li>אם הוא לא משחרר: צעצוע פחות שווה, חטיף שווה יותר, ופחות התלהבות במשחק.</li>
+</ol>
+<p>בלי אוכל: שני צעצועים זהים. כשהוא מחזיק אחד, מנענעים את השני עד שהוא עובר אליו.</p>
+<p class="mine">כשהוא תופס נעל או גרב, Kikopup מציעה לקטוע ("לשחרר" או רעש נשיקה) ולהראות לו מה כן: צעצוע. לא נותנים חטיף מיד אחרי שקטעתם, כדי שלא ילמד לתפוס כדי לקבל.</p>
+</details>
+
+<details id="c-roga" data-note="roga">
+<summary><span class="h"><h2>משלמים לו על רוגע</h2><div class="one">חמישה ימים רק לתפוס אותו רגוע.</div></span></summary>
+<p>Kikopup ממליצה, לכלב שמתלהב מאוכל, להתחיל בחמישה ימים של חיזוק רוגע לפני אימון רגיל.</p>
+<ol class="steps">
+<li>כשהוא נשכב רגוע ולא מסתכל עליכם, גשו לאט והניחו חטיף בין הכפות. בלי קליקר ובלי התרגשות.</li>
+<li>אם הוא קפץ וחיכה לעוד, הראו ידיים ריקות ולכו. נסו שוב כשהוא לא מצפה.</li>
+<li>אחר כך שטיחון ליד הכיסא, הוא ברצועה קצרה: כשהוא נשכב לבד, חטיפים "נופלים מהשמיים" בין הכפות, והמרווחים מתארכים.</li>
+<li>מעבירים לחדרים אחרים, לחצר, לרחוב, ובסוף לבית קפה.</li>
+</ol>
+<p>אם הוא מגיב לנביחות: נביחה מוקלטת בטלפון בשקט, וחטיף אחרי כל נביחה. מגבירים לאט.</p>
+</details>
+
+<details id="c-mishpacha" data-note="mishpacha">
+<summary><span class="h"><h2>שיקשיב לכולם, לא רק לאלית</h2><div class="one">כל דבר שהוא רוצה מגיע אחרי שהוא הקשיב.</div></span></summary>
+<h3>משחק הצלחת</h3>
+<ol class="steps">
+<li>שימו צלחת עם חטיפים זולים מחוץ להישג שלו.</li>
+<li>בקשו "שב". כשהוא יושב: "יאללה, קח", והוא הולך לצלחת.</li>
+<li>אחר כך חטיפים טובים יותר בצלחת, ובסוף ידיים ריקות לגמרי.</li>
+<li>אותו דבר עם העולם: "שב" ואז "לך תגיד שלום", "לך תרחרח", "חופשי" לחצר.</li>
+</ol>
+<p>Kikopup מסבירה שכך הוא לומד שהקשבה משתלמת גם כשאין עליכם חטיפים. וגם: קריאה שתמיד מסיימת את הכיף היא עונש. לכן קוראים לו, נותנים חטיף, ומחזירים אותו לשחק.</p>
+<h3>מי שרוצה שליאו יאהב אותו יותר</h3>
+<p>Kikopup אומרת שקשר נבנה מחיזוק, לא מזה שהכלב קשור לאדם. מי שליאו פחות מקשיב לו מקבל את החטיפים הכי טובים בבית ועושה איתו אימונים קצרים ושמחים.</p>
+<h3>אותן מילים לכולם</h3>
+<div class="words">
+<div><b>רעש נשיקה</b>תסתכל עליי</div>
+<div><b>בוא</b>לבוא אלינו</div>
+<div><b>שב</b></div>
+<div><b>למיטה</b>לשכב במיטה</div>
+<div><b>לכלוב</b></div>
+<div><b>חופשי</b>אפשר לקום ולצאת</div>
+<div><b>לעזוב</b>לא לגעת בזה</div>
+<div><b>לשחרר</b>להוציא מהפה</div>
+<div><b>נתראה</b>אנחנו יוצאים</div>
+</div>
+<p class="mine">הרשימה המשותפת היא תוספת שלי. אם אצלכם כבר יש מילים אחרות, שומרים את שלכם, וחשוב רק שכולם יגידו אותו דבר.</p>
+</details>
+
+<details id="c-trip" data-note="trip">
+<summary><span class="h"><h2>כשהוא עושה משהו לא רצוי</h2><div class="one">הנוסחה שלה: ללמד, לחזק, לקטוע, למנוע.</div></span></summary>
+<ul>
+<li><b>ללמד</b> מה כן, באימונים קצרים. רוצים שלא יעלה על הספה? מלמדים אותו לשכב במיטה.</li>
+<li><b>לחזק</b> את מה שכבר טוב, וגם את הרגעים שבהם הוא לא עושה את הבעיה.</li>
+<li><b>לקטוע</b> בלי הפחדה: רעש נשיקה, "בוא", "לעזוב", "למיטה", "לשחרר". מה שמקדם הוא לא הקטיעה אלא מה שמלמדים אחריה.</li>
+<li><b>למנוע</b> הזדמנויות לתרגל את הבעיה בזמן האימון.</li>
+</ul>
+<p>Kikopup מזהירה שאם רק קוטעים ומתעלמים בשאר הזמן, הכלב לומד שהבעיה היא הדרך לקבל תשומת לב.</p>
+</details>
+
+<details id="c-lo" data-note="lo">
+<summary><span class="h"><h2>מה לא עושים</h2><div class="one">שישה דברים שמקלקלים את האימון.</div></span></summary>
+<ul>
+<li>לא צועקים, לא "לא!" ולא מושכים ברצועה. הכלב מתחיל לקשר את המילה, ואפילו אנשים וכלבים, לעונש.</li>
+<li>לא מתעלמים מלעיסה ומחכים שתעבור.</li>
+<li>לא כועסים כשתופסים אותו אחרי שברח או אחרי נזק, אחרת הוא לומד להתרחק כשאתם מתקרבים.</li>
+<li>לא מכניסים לכלוב כעונש.</li>
+<li>לא מגדילים את הזמן לבד כל פעם עוד קצת.</li>
+<li>לא מלטפים באמצע אימון עם אוכל, כי זה מסיח ומלהיב.</li>
+</ul>
+</details>
+
+<details id="c-hitbagrut" data-note="hitbagrut">
+<summary><span class="h"><h2>למה דווקא עכשיו: גיל ההתבגרות</h2><div class="one">זה לא שהוא שכח. העולם פשוט נהיה מעניין יותר מכם.</div></span></summary>
+<p>Kikopup מסבירה שבגיל הזה הגוף חדש, המוח מוותר על חלק מהקשרים הישנים, והחטיפים כבר מעניינים אותו פחות מהעולם. ארבעה דברים עוזרים:</p>
+<ol class="steps">
+<li>לאמן מחדש את הבסיס, חטיף על כל הצלחה, ובדרישות נמוכות.</li>
+<li>לתרגל עם הסחות שבאמת מעניינות אותו עכשיו.</li>
+<li>משחקי שליטה בדחפים: הישאר, היפרדות מאחורי מחסום.</li>
+<li>לתת לו את מה שהוא רוצה רק אחרי שהקשיב.</li>
+</ol>
+</details>
+
+<details id="c-imun" data-note="imun">
+<summary><span class="h"><h2>איך נראה אימון טוב</h2><div class="one">חצי דקה עד חמש דקות, ונגמר לפני שהוא משתעמם.</div></span></summary>
+<ul>
+<li>רוב האימונים בין 30 שניות לחמש דקות. אם הוא מתלהב מדי מאוכל, מאמנים אחרי ארוחה.</li>
+<li>החטיף צריך להיות משהו שהוא באמת אוהב: עוף, גבינה, נקניק.</li>
+<li>מגוונים: כמה התנהגויות שונות באותו אימון.</li>
+<li>להתנהגויות רגועות אומרים "יפה" בשקט; קליקר וקול שמח שומרים לדברים מהירים.</li>
+<li>ביום שהוא לא במצב רוח, מוותרים ונותנים לו משהו ללעוס.</li>
+</ul>
+</details>
+
+<details id="c-mumchit" data-note="mumchit">
+<summary><span class="h"><h2>מתי לקרוא לאשת מקצוע</h2><div class="one">כשסרטונים כבר לא מספיקים.</div></span></summary>
+<ul>
+<li>הסרטון מהבית מראה שהוא בלחץ כבר מהדקות הראשונות.</li>
+<li>הוא שומר על אוכל, צעצועים או מקום (נוהם, קופא, נושך). Kikopup ממליצה במקרה כזה על מאלפת שלא עובדת בהפחדה.</li>
+<li>אחרי שבועיים של עבודה עקבית אין שינוי.</li>
+<li>הוא בלע משהו: זה עניין לווטרינר, לא לאילוף.</li>
+</ul>
+<p class="mine">את הסעיף האחרון הוספתי אני.</p>
+</details>
+
+<details id="c-mekorot" data-note="mekorot">
+<summary><span class="h"><h2>הסרטונים שמהם זה נבנה</h2><div class="one">באנגלית, ערוץ Kikopup ביוטיוב.</div></span></summary>
+<ul id="vids"></ul>
+</details>
+
+</div>
+<p class="note">ספר הכלים המלא (טיול ברצועה, הישאר, קריאה, ומה עושים אם...) מגיע בשלב הבא.</p>
+</section>
+</main>
+<script>
+{
+const P=[
+{t:'הכלוב הוא מקום שאוכל נופל בו',k:'הכנה, פעם אחת: הכלוב בסלון, איפה שאתם נמצאים. הדלת פתוחה וקשורה כך שלא תיטרק עליו. בפנים המיטה שהוא כבר אוהב. היום לא סוגרים את הדלת בכלל.',s:['כלוב: זורקים חטיף לעומק הכלוב. הוא נכנס, אוכל, יוצא. עוד אחד. עשר זריקות.|יד סגורה: חטיף ביד סגורה מול האף. הוא מלקק ודוחף, וברגע שהוא נסוג: "יפה" וחטיף מהיד השנייה.','כלוב: כמו בבוקר. אם הוא כבר נכנס בקלות, חטיף נוסף בזמן שהוא עדיין בפנים.|לשחרר: משחק משיכה בצעצוע. חטיף מול האף, כשהוא משחרר הוא מקבל, ו"קח" מחזיר את המשחק.','כלוב: חטיף פנימה, וכשהוא בפנים עוד שניים-שלושה, אחד אחרי השני. אחר כך נותנים לו לצאת.|רוגע: מתיישבים על הספה. כשהוא נשכב לבד, חטיף בשקט בין הכפות.'],y:'נכנס בלי היסוס לחטיף שנזרק.',n:'לא נכנס? זורקים רק לפתח, ומשלמים גם על ראש בפנים. אפשר גם לפרק את הגג או הדלת ליום-יומיים.'},
+{t:'ארוחות בתוך הכלוב',k:'ארוחת הבוקר והערב בקערה בתוך הכלוב, דלת פתוחה. בארוחה הראשונה הקערה בפתח, ובכל ארוחה היא זזה פנימה.',s:['ארוחה בכלוב (נחשבת אימון כלוב).|יד סגורה: כמו אתמול, ועכשיו משלמים גם על כך שהוא נשאר מאחור כמה שניות.','כלוב: זורקים שלוש פעמים, ובפעם הרביעית רק תנועת זריקה בלי חטיף. כשהוא נכנס, שלושה חטיפים בפנים.|לשחרר: משחק משיכה והחלפה, חמש פעמים.','ארוחה בכלוב.|רוגע: כמו אתמול, והמרווח בין החטיפים קצת מתארך.'],y:'אוכל את כל הארוחה עמוק בכלוב, בנחת.',n:'אוכל מהר ובורח החוצה? הקערה חוזרת קרוב לפתח, ומתקדמים לאט יותר.'},
+{t:'להישאר בפנים',k:'הדלת עדיין פתוחה. כשהוא בפנים, חטיף כל כמה שניות, 15 עד 30 שניות. אחר כך "חופשי" וחטיף על היציאה. אם הוא רוצה לצאת קודם, נותנים לו.',s:['כלוב: תנועת זריקה, נכנס, חטיפים בפנים, 15 שניות, "חופשי". חמש פעמים.|לעזוב: חטיף על הרצפה מכוסה ביד. כשהוא נסוג, חטיף טוב יותר מהיד השנייה.','כלוב: כמו בבוקר, עד 30 שניות.|לשחרר: כמו אתמול.','קונג עם אוכל בתוך הכלוב, דלת פתוחה. הוא יכול לצאת מתי שהוא רוצה. לא נחשב בחמש הדקות.|רוגע: לידו, בזמן שהוא לועס.'],y:'נשאר בפנים חצי דקה ושוכב לפעמים.',n:'יוצא כל רגע? החטיפים מהירים יותר והזמן קצר יותר.'},
+{t:'המילה "לכלוב"',k:'במקום תנועת זריקה, הצבעה לכלוב. כשהוא נכנס להצבעה כמעט כל פעם, אומרים "לכלוב" רגע לפני ההצבעה. וגם: נוגעים בדלת, מזיזים אותה קצת, חטיף.',s:['כלוב: הצבעה, נכנס, חטיפים, "חופשי". שש פעמים.|יד סגורה: חזרה קצרה.','כלוב: "לכלוב" ואז הצבעה. נכנס? חגיגה של שלושה חטיפים בפנים.|משחק הצלחת, עם מישהו אחר מהמשפחה: צלחת חטיפים גבוהה, "שב", ואז "יאללה, קח".','כלוב: מזיזים את הדלת חצי סגירה ופותחים, חטיף בכל תנועה. הוא בפנים.|רוגע.'],y:'נכנס למילה "לכלוב" גם כשלא מצביעים.',n:'מתבלבל? חוזרים להצבעה עוד יום.'},
+{t:'הדלת נסגרת לרגע',k:'"לכלוב", סוגרים את הדלת, חטיפים דרך הסורגים 2 עד 5 שניות, פותחים. הוא לא יוצא כשהדלת נפתחת, רק כשאומרים "חופשי". עשר חזרות.',s:['כלוב: סגירה ל-2 שניות, פותחים, "חופשי".|לשחרר: עכשיו אומרים "לשחרר" רגע לפני שהחטיף מגיע לאף.','כלוב: סגירה ל-5 שניות. כשהדלת נפתחת והוא נשאר, חטיף גדול.|לעזוב: אוכל על הרצפה מתחת ליד.','קונג בכלוב, דלת פתוחה, את בחדר.|משחק הצלחת עם מישהו אחר.'],y:'הדלת נסגרת והוא ממשיך לאכול ולא נלחץ.',n:'דוחף את הדלת או מייבב? סגירה רק לשנייה אחת, חטיפים רצופים.'},
+{t:'דלת סגורה, את לידו',k:'דלת סגורה חצי דקה עד דקה. את יושבת ליד הכלוב עם טלפון. חטיף איטי כשהוא שוכב. משחררים כשהוא רגוע, בלי התרגשות.',s:['כלוב: חצי דקה סגורה, את לידו.|לעזוב: אוכל מכוסה ואז נחשף לשנייה. אם הוא מתנפל, מכסים, בלי לכעוס.','כלוב: דקה סגורה. אם הוא נשכב, חטיף בין הכפות.|לשחרר.','קונג בכלוב, הדלת סגורה 2-3 דקות, את יושבת לידו. פותחים כשהוא רגוע, לפני שהקונג נגמר.|רוגע.'],y:'שוכב בכלוב הסגור דקה שלמה.',n:'עומד ומייבב? חוזרים לחצי דקה ויותר חטיפים.'},
+{t:'יום קל: חוזרים על מה שהצליח',k:'אין שלב חדש. בכל אימון חוזרים על השלב שהכי קל לו מהשבוע, ומסיימים בהצלחה. כלבים צריכים ימים כאלה.',s:['כלוב: "לכלוב", דלת סגורה חצי דקה, "חופשי".|יד סגורה, בשביל הכיף.','כלוב: אותו דבר עם מישהו אחר מהמשפחה.|משחק הצלחת עם העולם: "שב", ואז "חופשי" ויוצאים לחצר.','קונג בכלוב, דלת סגורה, את לידו.|רוגע.'],y:'נגמר שבוע: הוא נכנס לכלוב לבד ונשאר בו בנחת כשאת לידו.',n:'השבוע לא זרם? חוזרים ליום 3, וזה בסדר.'},
+{t:'את זזה בחדר',k:'דלת סגורה. קמה, שני צעדים, חוזרת, חטיף. אחר כך ארבעה צעדים, אחר כך עד קצה החדר. חוזרים אליו תמיד לפני שהוא קם.',s:['כלוב: צעד ושניים, חוזרים, חטיף. שמונה פעמים.|לעזוב בטיחותי: מפילים חטיף זול מגובה נמוך ומשלמים בחטיף טוב יותר.','כלוב: עד קצה החדר וחזרה.|לשחרר עם המילה.','קונג בכלוב, דלת סגורה 5 דקות, את עושה דברים בחדר.|רוגע.'],y:'שוכב כשאת הולכת לקצה החדר.',n:'קם בכל פעם שאת קמה? רק להתיישר על הכיסא ולחזור לשבת.'},
+{t:'את על הספה',k:'דלת סגורה. את יושבת על הספה, מדברת עם מישהו, קמה להביא כוס מים. שלוש עד חמש דקות. חוזרת לתת חטיף מדי פעם.',s:['כלוב: שלוש דקות, את בחדר.|לעבור ליד: אוכל בקופסה סגורה על הרצפה, עוברים לידה איתו ברצועה ומשלמים כשהוא ממשיך.','כלוב: חמש דקות, את על הספה.|לשחרר.','קונג בכלוב, דלת סגורה 10 דקות, החיים בבית ממשיכים.|רוגע.'],y:'נח בכלוב כשהבית מתנהל סביבו.',n:'עוקב אחרייך בעיניים ומתוח? יותר חטיפים, פחות תנועה.'},
+{t:'היעלמות קצרה',k:'דלת סגורה. יוצאת מאחורי קיר לשתי שניות, חוזרת, חטיף. Kikopup אומרת שזה קשה לו יותר מיציאה מהבית, אז מתקדמים לאט: 2, 5, 3, 10, 5, 20 שניות. לא בקו ישר.',s:['כלוב: היעלמויות של 2 עד 10 שניות.|"בוא": קוראים לו, חטיף, ומחזירים אותו לשחק. הקריאה לא מסיימת את הכיף.','כלוב: עד 30 שניות מאחורי הקיר.|לעזוב: אוכל גלוי על הרצפה, את לידו.','קונג בכלוב, 10 דקות, את יוצאת וחוזרת לחדר כמה פעמים.|רוגע.'],y:'נשאר שוכב כשאת נעלמת לחצי דקה.',n:'קם או מייבב? קוטעים בעדינות, חוזרים לשתי שניות.'},
+{t:'תנומה בכלוב',k:'אחרי טיול ומשחק, כשהוא עייף: "לכלוב", קונג, דלת סגורה. את בבית, בחדר או ליד. 15 עד 30 דקות. משחררים כשהוא רגוע, בצורה משעממת.',s:['כלוב: היעלמויות של עד דקה.|לעזוב עם המילה, בטון רגיל.','התנומה: 15-30 דקות (לא נחשבת בחמש הדקות).|לשחרר.','כלוב: "לכלוב" מכל מקום בבית, גם מהמטבח.|רוגע.'],y:'נרדם בכלוב הסגור.',n:'לא נרגע? התנומה קצרה יותר, ואת יושבת לידו.'},
+{t:'יוצאת מהחדר',k:'דלת סגורה, קונג. יוצאת מהחדר לדקה עד שלוש, הולכת לחדר אחר, חוזרת. ערב: תנומה של 30-45 דקות עם יציאות קצרות מהחדר.',s:['כלוב: יציאה מהחדר לדקה.|רוגע על שטיחון: ליד הכיסא, ברצועה קצרה, חטיפים נופלים בין הכפות כשהוא שוכב.','כלוב: יציאות של 1, 3, 2 דקות.|לעזוב בטיחותי מגובה גבוה יותר.','תנומה 30-45 דקות, את זזה בבית.|רוגע.'],y:'לא מייבב כשאת בחדר אחר.',n:'מייבב? חוזרים להיעלמויות של שניות.'},
+{t:'טקס יציאה ויציאה אמיתית',k:'מצלמה דולקת. טיול ומשחק קודם. "לכלוב", קונג, "נתראה", יוצאים מהבית ל-2 עד 5 דקות (לזרוק זבל). חוזרים רגוע: קודם יציאה לצרכים, חיבוק אחר כך. להיעדרות ארוכה: המכלאה, עם הכלוב פתוח בפנים.',s:['כלוב: יציאה מהחדר 3 דקות.|לשחרר בלי אוכל: שני צעצועים זהים, מנענעים את השני עד שהוא עובר אליו.','היציאה מהבית, 2-5 דקות, עם מצלמה.|משחק הצלחת עם מישהו אחר.','צופים בסרטון: שכב? ישן? או עמד ליד הדלת?|רוגע.'],y:'בסרטון הוא שוכב או לועס.',n:'בסרטון הוא מייבב או מגרד כבר בהתחלה? חוזרים ליום 11, ושווה לדבר עם אשת מקצוע.'},
+{t:'סיכום השבועיים',k:'יציאה של 10-15 דקות עם מצלמה, אחרי טיול ומשחק, באותו טקס. צופים בסרטון ומחליטים על השבועיים הבאים.',s:['כלוב: "לכלוב" ממקום רחוק בבית.|שלושת הדברים שהוא הכי טוב בהם, בשביל הכיף.','היציאה של 10-15 דקות.|לשחרר או לעזוב, מה שהוא אוהב יותר.','קונג בכלוב, דלת סגורה, כל המשפחה בסלון.|רוגע.'],y:'נכנס לכלוב לבד, שמח, ונח בו כשאתם יוצאים לזמן קצר.',n:'עוד לא שם? ממשיכים מהיום האחרון שהצליח. כמה שבועות זה נורמלי.'}
+];
+const TM=[['בוקר','בערך 07:30, אחרי הטיול'],['צהריים','בערך 13:30'],['ערב','בערך 19:30']];
+const ST=new Date(2026,11,31),DK='leo-day-v1',SK='leo-daysel-v1';
+let DS={};try{DS=JSON.parse(localStorage.getItem(DK)||'{}')||{}}catch(e){DS={}}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const dt=i=>{const d=new Date(ST);d.setDate(d.getDate()+i);return d.getDate()+'.'+(d.getMonth()+1)};
+const wd=i=>{const d=new Date(ST);d.setDate(d.getDate()+i);return d.toLocaleDateString('he-IL',{weekday:'long'})};
+let cur=(()=>{const s=+localStorage.getItem(SK);if(s>=1&&s<=14)return s;const n=Math.floor((Date.now()-ST)/864e5)+1;return n>=1&&n<=14?n:1})();
+const daysEl=document.getElementById('days'),dayEl=document.getElementById('day');
+const drawDays=()=>{daysEl.innerHTML=P.map((p,i)=>{const n=i+1,all=[0,1,2].every(j=>DS[n+'-'+j]);return '<button type="button" data-d="'+n+'" aria-pressed="'+(n===cur)+'"'+(all?' class="done"':'')+'>יום '+n+(all?' ✓':'')+'<small>'+dt(i)+'</small></button>'}).join('')};
+const drawDay=()=>{const p=P[cur-1];dayEl.innerHTML='<div class="dhead"><h3>יום '+cur+': '+esc(p.t)+'</h3><span class="src">'+wd(cur-1)+' '+dt(cur-1)+'</span></div>'+
+'<div class="kstep"><b>שלב הכלוב היום:</b> '+esc(p.k)+'</div><div class="slots">'+p.s.map((s,j)=>{const id=cur+'-'+j,[a,b]=s.split('|');return '<div class="slot'+(DS[id]?' ok':'')+'"><label><input type="checkbox" data-s="'+id+'"'+(DS[id]?' checked':'')+'> '+TM[j][0]+' <span class="tm">'+TM[j][1]+' · עד 5 דקות</span></label><span class="part">כלוב</span><p>'+esc(a.replace(/^כלוב: /,''))+'</p><span class="part">במקביל</span><p>'+esc(b)+'</p></div>'}).join('')+'</div>'+
+'<div class="go"><div class="y"><b>ממשיכים מחר אם:</b> '+esc(p.y)+'</div><div class="n"><b>אם קשה לו:</b> '+esc(p.n)+'</div></div>'};
+const drawP=()=>{drawDays();drawDay()};drawP();
+daysEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.d;try{localStorage.setItem(SK,cur)}catch(x){}drawP()});
+dayEl.addEventListener('change',e=>{const k=e.target.dataset.s;if(!k)return;DS[k]=e.target.checked;try{localStorage.setItem(DK,JSON.stringify(DS))}catch(x){}drawP()});
+}
+{
+const T=[
+ ['הבית נוקה מפיתויים',''],
+ ['תפסנו אותו רגוע, שלוש פעמים',''],
+ ['"לעזוב", שני אימונים של דקה',''],
+ ['כלוב או מיטה, שני אימונים של דקה',''],
+ ['אימון השארה לבד אחד',''],
+ ['מישהו שהוא לא אלית שיחק איתו בצלחת',''],
+ ['הליכה ומשחק לפני שיצאנו',''],
+ ['טקס יציאה וחזרה רגועה','']
+];
+const K='leo-trk-v1';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const days=[...Array(14)].map((_,i)=>i+1);
+const trk=document.getElementById('trk'),cnt=document.getElementById('cnt');
+const draw=()=>{
+ trk.innerHTML='<thead><tr><th class="t"></th><th class="wk" colspan="7">שבוע 1</th><th class="wk" colspan="7">שבוע 2</th></tr><tr><th class="t">יום</th>'+days.map(d=>'<th>'+d+'</th>').join('')+'</tr></thead><tbody>'+
+ T.map((t,r)=>'<tr><td class="t">'+t[0]+'</td>'+days.map(d=>{const id=r+'-'+d;return '<td><input type="checkbox" id="k'+id+'" data-k="'+id+'" aria-label="'+t[0]+', יום '+d+'"'+(S[id]?' checked':'')+'></td>'}).join('')+'</tr>').join('')+'</tbody>';
+ const n=Object.values(S).filter(Boolean).length;cnt.textContent=n?('סומנו '+n+' מתוך '+T.length*14):'';
+};
+draw();
+trk.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.checked;save();draw()});
+document.getElementById('clr').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){S={};save();draw();b.textContent='לנקות את הלוח';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='בטוח? ללחוץ שוב'}});
+
+const V=[['0zHNWIrkxjc','מה לאמן בגיל ההתבגרות'],['HWT9DI7hMfo','אימון היפרדות לגורים ולכלבים בוגרים'],['LGxhcb-itO4','ללמד כלב לאהוב להישאר לבד'],['GNHyMgsZ5QE','רוגע במכלאה כשאת זזה בבית'],['P8yc5Y9HGY4','ללמד "לכלוב"'],['4tFu4G9YNE0','כלובים וקשירה: בעד ונגד'],['6vAk98000wc','הנוסחה להתנהגות לא רצויה'],['yLr3ame9Ptk','לקטוע התנהגות בלי הפחדה'],['AGQWrzVOZBo','לפתור התנהגות לא רצויה בלי הפחדה'],['wesm2OpE_2c','ללכוד רוגע'],['yr1olzgidMw','התמקמות רגועה'],['qPpEpQXTQb4','רוגע כשכלבים אחרים נובחים'],['PRT6r6d79OU','לא לדחוף ליד עם החטיף'],['pEeS2dPpPtA','לעזוב, חלק 1'],['7My9gMIEyiE','לעזוב, חלק 2'],['Re66qOiso28','ללמד "לעזוב"'],['zNAOe1djDyc','"לעזוב" בלי הפחדה'],['VWdU5Hgdtmc','"לעזוב" בטיחותי'],['qMqP8XgYGNU','לתרגל "לעזוב" עם קופסאות'],['PLuKnrVYmQs','"לעזוב" מזבל ומאוכל בטיול'],['6jYfKK17ZBs','"לעזוב" מכלבים ומאנשים'],['z1rO9LJZia4','להתעלם משקית החטיפים'],['gZvkyAFi7tc','ללמד "לשחרר"'],['_afpSZlHw5g','כשהוא לא משחרר צעצוע'],['2-ezmzKZ8kM','שיקשיב גם בלי חטיפים'],['4n6LIEOkWxk','טעויות נפוצות באילוף עם אוכל'],['Wn9qtqlZguY','כמה זמן צריך להימשך אימון']];
+document.getElementById('vids').innerHTML=V.map(v=>'<li><a href="https://www.youtube.com/watch?v='+v[0]+'">'+v[1]+'</a></li>').join('');
+
+const D=[...document.querySelectorAll('#cards details')];const OK='leo-open-v1';
+let O={};try{O=JSON.parse(localStorage.getItem(OK)||'{}')||{}}catch(e){O={}}
+D.forEach(d=>{if(O[d.id])d.open=true;d.addEventListener('toggle',()=>{O[d.id]=d.open;try{localStorage.setItem(OK,JSON.stringify(O))}catch(e){}})});
+document.getElementById('openAll').addEventListener('click',()=>D.forEach(d=>d.open=true));
+document.getElementById('closeAll').addEventListener('click',()=>D.forEach(d=>d.open=false));
+}
+</script>
+
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
